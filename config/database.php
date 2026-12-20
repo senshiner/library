@@ -33,12 +33,14 @@ return [
 
         'sqlite' => [
             'driver' => 'sqlite',
-            // Sengaja TIDAK membaca DB_URL/DB_DATABASE dari env: file sqlite
-            // demo (database/database.sqlite) sudah jadi di repo dan harus
-            // selalu dipakai — env sisa setup Postgres lama di dashboard
-            // (DB_DATABASE=postgres) sebelumnya mengarahkan koneksi ke
-            // file bernama "postgres" yang tidak ada.
-            'database' => database_path('database.sqlite'),
+            // Demo memakai database/database.sqlite. DB_DATABASE hanya
+            // dihormati untuk :memory: atau path absolut, sehingga env sisa
+            // seperti DB_DATABASE=postgres tidak mengarahkan SQLite ke
+            // file bernama "postgres".
+            'database' => env('DB_DATABASE') === ':memory:'
+                || str_starts_with((string) env('DB_DATABASE'), '/')
+                    ? env('DB_DATABASE')
+                    : database_path('database.sqlite'),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             'busy_timeout' => null,

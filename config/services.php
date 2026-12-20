@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+
+    'buku_indonesia' => [
+        'base_url' => env(
+            'BUKU_INDONESIA_API_URL',
+            'https://khrlanamm.github.io/buku-indonesia/api/v1'
+        ),
+    ],
+
 ];

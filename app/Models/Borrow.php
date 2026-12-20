@@ -28,7 +28,7 @@ class Borrow extends Model
     public function getIsOverdueAttribute(): bool
     {
         return in_array($this->status, ['borrowed', 'overdue'])
-            && $this->due_date?->isPast();
+            && $this->due_date?->lt(today());
     }
 
     public function book(): BelongsTo

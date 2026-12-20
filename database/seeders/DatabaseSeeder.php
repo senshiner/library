@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CategoriesTableSeeder::class,
             BooksTableSeeder::class,
             MembersTableSeeder::class,
+            DemoBorrowsSeeder::class,
         ]);
     }
 }
