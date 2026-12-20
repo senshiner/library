@@ -1,0 +1,883 @@
+{
+  "source": "Buku Indonesia API",
+  "source_url": "https://khrlanamm.github.io/buku-indonesia/api/v1/",
+  "retrieved_at": "2026-12-20",
+  "license": "Data katalog CC0. Cover tetap milik pemilik hak dan dimuat dari Open Library.",
+  "selection": "Buku reviewed=true dengan cover yang merespons HTTP 200 saat snapshot dibuat. Tiga judul yang sudah ada sebagai data lokal tidak diduplikasi.",
+  "books": [
+    {
+      "id": "bk_a5b959db00708a12",
+      "title": "Negeri 5 Menara",
+      "subtitle": "Sebuah Novel yang Terinspirasi Kisah Nyata",
+      "authors": [
+        "Ahmad Fuadi"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2009,
+      "isbn13": "9789792248616",
+      "isbn10": "9792248617",
+      "pages": 420,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14303993-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL24577931M"
+    },
+    {
+      "id": "bk_0cd10fa82d8c2a1c",
+      "title": "Pulang",
+      "subtitle": null,
+      "authors": [
+        "Leila S. Chudori"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2012,
+      "isbn13": "9789799105158",
+      "isbn10": "9799105153",
+      "pages": 464,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15094936-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30673606M"
+    },
+    {
+      "id": "bk_ea092de41921e1fa",
+      "title": "Hujan",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2018,
+      "isbn13": "9786020324784",
+      "isbn10": "6020324788",
+      "pages": 320,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/10872657-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL32240310M"
+    },
+    {
+      "id": "bk_d39e4c7405e04287",
+      "title": "Ayahku (Bukan) Pembohong",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2011,
+      "isbn13": "9789792269055",
+      "isbn10": "9792269053",
+      "pages": 299,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541670-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30631426M"
+    },
+    {
+      "id": "bk_de65f831b084516d",
+      "title": "Rindu",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Penerbit Republika",
+      "year": 2014,
+      "isbn13": "9786028997904",
+      "isbn10": "6028997900",
+      "pages": 544,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541663-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31089802M"
+    },
+    {
+      "id": "bk_1bba2be389b0087d",
+      "title": "Tentang Kamu",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Pt. Putra Bangsa",
+      "year": 2016,
+      "isbn13": "9786020822341",
+      "isbn10": "6020822346",
+      "pages": 524,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541664-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL49831677M"
+    },
+    {
+      "id": "bk_0105693bef272d3c",
+      "title": "Sang Pemimpi",
+      "subtitle": null,
+      "authors": [
+        "Andrea Hirata"
+      ],
+      "publisher": "Bentang Pustaka",
+      "year": 2006,
+      "isbn13": "9789793062921",
+      "isbn10": "9793062924",
+      "pages": 289,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15218349-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31725426M"
+    },
+    {
+      "id": "bk_ea696018e1afbc40",
+      "title": "Edensor",
+      "subtitle": null,
+      "authors": [
+        "Andrea Hirata"
+      ],
+      "publisher": "Bentang Pustaka",
+      "year": 2008,
+      "isbn13": "9789791227025",
+      "isbn10": "9791227020",
+      "pages": 294,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15218354-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL23714626M"
+    },
+    {
+      "id": "bk_a7b6c50dba7c1c5a",
+      "title": "Pulang",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Penerbit Republika",
+      "year": 2015,
+      "isbn13": "9786020822129",
+      "isbn10": "6020822125",
+      "pages": 404,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/12905869-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL39794773M"
+    },
+    {
+      "id": "bk_07ffa28681842025",
+      "title": "Bulan",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2015,
+      "isbn13": "9786020314112",
+      "isbn10": "6020314111",
+      "pages": 396,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14640031-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30780605M"
+    },
+    {
+      "id": "bk_a976445bf8377787",
+      "title": "Matahari",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2016,
+      "isbn13": "9786020332116",
+      "isbn10": "602033211X",
+      "pages": 400,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/10956534-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL32334423M"
+    },
+    {
+      "id": "bk_352978fe6026f0e7",
+      "title": "Bintang",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2017,
+      "isbn13": "9786020351179",
+      "isbn10": "6020351173",
+      "pages": 392,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/10976102-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL32348394M"
+    },
+    {
+      "id": "bk_3dc89c2e9ae1b319",
+      "title": "Komet",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2018,
+      "isbn13": "9786020385938",
+      "isbn10": "6020385930",
+      "pages": 381,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/12002396-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL33890988M"
+    },
+    {
+      "id": "bk_8146095fda07b42c",
+      "title": "Selena",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2020,
+      "isbn13": "9786020385945",
+      "isbn10": "6020385949",
+      "pages": 368,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541759-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL27943324M"
+    },
+    {
+      "id": "bk_126410d45cd39f43",
+      "title": "Nebula",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2020,
+      "isbn13": "9786020639536",
+      "isbn10": "6020639533",
+      "pages": 376,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541781-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL49831750M"
+    },
+    {
+      "id": "bk_da25a930521193e8",
+      "title": "Para Priyayi",
+      "subtitle": null,
+      "authors": [
+        "Umar Kayam"
+      ],
+      "publisher": "Pustaka Utama Grafiti",
+      "year": 1992,
+      "isbn13": "9789794441862",
+      "isbn10": "9794441864",
+      "pages": 308,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/3929331-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL1385343M"
+    },
+    {
+      "id": "bk_9091dabd2bea65fb",
+      "title": "Larung",
+      "subtitle": null,
+      "authors": [
+        "Ayu Utami"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2001,
+      "isbn13": "9789799023636",
+      "isbn10": "9799023637",
+      "pages": 259,
+      "language": "id",
+      "categories": [
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/11665198-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL9192711M"
+    },
+    {
+      "id": "bk_ecab5a8c5472b301",
+      "title": "Tenggelamnya Kapal Van Der Wijck",
+      "subtitle": null,
+      "authors": [
+        "Hamka"
+      ],
+      "publisher": "Balai Pustaka",
+      "year": 2013,
+      "isbn13": "9789796909971",
+      "isbn10": "9796909979",
+      "pages": 264,
+      "language": "id",
+      "categories": [
+        "Sastra Klasik",
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/12648579-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30979206M"
+    },
+    {
+      "id": "bk_bb392bcd3531cb80",
+      "title": "Layar Terkembang",
+      "subtitle": null,
+      "authors": [
+        "Sutan Takdir Alisjahbana"
+      ],
+      "publisher": "Balai Pustaka",
+      "year": 1982,
+      "isbn13": "9789794070659",
+      "isbn10": "9794070653",
+      "pages": 139,
+      "language": "id",
+      "categories": [
+        "Sastra Klasik",
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/5546117-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL2834592M"
+    },
+    {
+      "id": "bk_6ca1b84830461573",
+      "title": "Timun Jelita",
+      "subtitle": null,
+      "authors": [
+        "Raditya Dika"
+      ],
+      "publisher": "GagasMedia",
+      "year": 2024,
+      "isbn13": "9786234933031",
+      "isbn10": "6234933033",
+      "pages": 174,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Remaja"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14837534-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL57496988M"
+    },
+    {
+      "id": "bk_9f47dfc6b273f96b",
+      "title": "Manusia Setengah Salmon",
+      "subtitle": null,
+      "authors": [
+        "Raditya Dika"
+      ],
+      "publisher": "GagasMedia",
+      "year": 2011,
+      "isbn13": "9789797805319",
+      "isbn10": "979780531X",
+      "pages": 258,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Remaja"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/7334617-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL25202850M"
+    },
+    {
+      "id": "bk_c020e3f43ccba028",
+      "title": "Marmut Merah Jambu",
+      "subtitle": null,
+      "authors": [
+        "Raditya Dika"
+      ],
+      "publisher": "Bukune",
+      "year": 2010,
+      "isbn13": "9786028066648",
+      "isbn10": "6028066648",
+      "pages": 218,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Remaja"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/6715231-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL24428933M"
+    },
+    {
+      "id": "bk_99b4651887ac1ad9",
+      "title": "Melihat Api Bekerja",
+      "subtitle": "Kumpulan Puisi",
+      "authors": [
+        "Aan Mansyur"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2015,
+      "isbn13": "9786020315577",
+      "isbn10": "6020315576",
+      "pages": 155,
+      "language": "id",
+      "categories": [
+        "Puisi"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13178143-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30780875M"
+    },
+    {
+      "id": "bk_8ebf75f0942f00cc",
+      "title": "Dikatakan atau Tidak Dikatakan, Itu Tetap Cinta",
+      "subtitle": "Kumpulan Sajak",
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2014,
+      "isbn13": "9786020307183",
+      "isbn10": "6020307182",
+      "pages": 69,
+      "language": "id",
+      "categories": [
+        "Puisi"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14541782-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31089692M"
+    },
+    {
+      "id": "bk_bc9c4e38f7e9f2a0",
+      "title": "Celana Pacarkecilku di Bawah Kibaran Sarung",
+      "subtitle": "Tiga Kumpulan Sajak",
+      "authors": [
+        "Joko Pinurbo"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2007,
+      "isbn13": "9789792228410",
+      "isbn10": "9792228411",
+      "pages": 219,
+      "language": "id",
+      "categories": [
+        "Puisi"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/5363394-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL17027101M"
+    },
+    {
+      "id": "bk_54af9f797972825c",
+      "title": "Anjing Mengeong, Kucing Menggonggong",
+      "subtitle": null,
+      "authors": [
+        "Eka Kurniawan"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2024,
+      "isbn13": "9786020673851",
+      "isbn10": "6020673855",
+      "pages": 148,
+      "language": "id",
+      "categories": [
+        "Kumpulan Cerpen"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14846599-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL57882117M"
+    },
+    {
+      "id": "bk_ace335efa1f570bf",
+      "title": "Kematian Kecil Kartosoewirjo",
+      "subtitle": "Sehimpun Puisi",
+      "authors": [
+        "Triyanto Triwikromo"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2015,
+      "isbn13": "9786020312637",
+      "isbn10": "6020312631",
+      "pages": 128,
+      "language": "id",
+      "categories": [
+        "Kumpulan Cerpen"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13742667-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30780368M"
+    },
+    {
+      "id": "bk_978d6c5e791c1eee",
+      "title": "Kisah Orang-Orang Sagitarius",
+      "subtitle": null,
+      "authors": [
+        "Ayu Utami"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2013,
+      "isbn13": "9789799106285",
+      "isbn10": "9799106281",
+      "pages": 197,
+      "language": "id",
+      "categories": [
+        "Kumpulan Cerpen"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15034867-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31247888M"
+    },
+    {
+      "id": "bk_7316dfdae995bef4",
+      "title": "Nusantara: Sejarah Indonesia",
+      "subtitle": null,
+      "authors": [
+        "Vlekke, Bernard H. M."
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2018,
+      "isbn13": "9786026208064",
+      "isbn10": "6026208062",
+      "pages": null,
+      "language": "id",
+      "categories": [
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/12981339-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL40224924M"
+    },
+    {
+      "id": "bk_0dfaaef57a25064a",
+      "title": "Kota di Djawa Tempo Doeloe",
+      "subtitle": null,
+      "authors": [
+        "Olivier Johannes Raap"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2015,
+      "isbn13": "9789799108876",
+      "isbn10": "979910887X",
+      "pages": 339,
+      "language": "id",
+      "categories": [
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/12739917-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30781256M"
+    },
+    {
+      "id": "bk_50777b262de88aab",
+      "title": "Runtuhnya Hindia Belanda",
+      "subtitle": null,
+      "authors": [
+        "Onghokham"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2014,
+      "isbn13": "9786020303673",
+      "isbn10": "6020303675",
+      "pages": 387,
+      "language": "id",
+      "categories": [
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15126660-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31079398M"
+    },
+    {
+      "id": "bk_66415d0e40f6d08c",
+      "title": "Tan Malaka",
+      "subtitle": null,
+      "authors": [
+        "Tim Buku Tempo"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2010,
+      "isbn13": "9789799102690",
+      "isbn10": "9799102693",
+      "pages": 185,
+      "language": "id",
+      "categories": [
+        "Biografi",
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13706689-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30466736M"
+    },
+    {
+      "id": "bk_c3b074770c0b0e80",
+      "title": "Gelap-Terang Hidup Kartini",
+      "subtitle": null,
+      "authors": [
+        "Tim Buku Tempo"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2013,
+      "isbn13": "9789799105912",
+      "isbn10": "9799105919",
+      "pages": 148,
+      "language": "id",
+      "categories": [
+        "Biografi",
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13706242-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL31260645M"
+    },
+    {
+      "id": "bk_363855626bb49192",
+      "title": "Agus Salim",
+      "subtitle": "Diplomat Jenaka Penopang Republik",
+      "authors": [
+        "Tim Buku Tempo"
+      ],
+      "publisher": "KPG (Kepustakaan Populer Gramedia)",
+      "year": 2013,
+      "isbn13": "9789799106360",
+      "isbn10": "9799106362",
+      "pages": 178,
+      "language": "id",
+      "categories": [
+        "Biografi",
+        "Sejarah"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13706207-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL30979188M"
+    },
+    {
+      "id": "bk_dff1e86f9f3ac4e3",
+      "title": "Islam Sebagai Dasar Negara",
+      "subtitle": null,
+      "authors": [
+        "Mohammad Natsir"
+      ],
+      "publisher": "Gema Insani",
+      "year": 2022,
+      "isbn13": "9786022509974",
+      "isbn10": "6022509971",
+      "pages": 200,
+      "language": "id",
+      "categories": [
+        "Agama",
+        "Nonfiksi Umum"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13149882-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL46524354M"
+    },
+    {
+      "id": "bk_925419995c781149",
+      "title": "Ngomongin UANG",
+      "subtitle": "Menjadi ‘KAYA’ Versi Kamu Sendiri",
+      "authors": [
+        "Glenn Ardi"
+      ],
+      "publisher": "Penerbit Buku Kompas",
+      "year": 2024,
+      "isbn13": "9786231606204",
+      "isbn10": "6231606201",
+      "pages": 244,
+      "language": "id",
+      "categories": [
+        "Bisnis",
+        "Pengembangan Diri"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15265063-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL62674987M"
+    },
+    {
+      "id": "bk_d9131ee7cb37cc0d",
+      "title": "The Body",
+      "subtitle": "Tubuh",
+      "authors": [
+        "Bill Bryson"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2021,
+      "isbn13": "9786020652290",
+      "isbn10": "6020652297",
+      "pages": null,
+      "language": "id",
+      "categories": [
+        "Sains"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14553502-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL50367046M"
+    },
+    {
+      "id": "bk_49d5071a7cddd09f",
+      "title": "The Martian",
+      "subtitle": "Si Penghuni Mars",
+      "authors": [
+        "Andy Weir"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2015,
+      "isbn13": "9786020324395",
+      "isbn10": "6020324397",
+      "pages": null,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Sains"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/8137357-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL26427862M"
+    },
+    {
+      "id": "bk_0b15081baab6b9d8",
+      "title": "Lockwood & Co.: The Screaming Staircase",
+      "subtitle": "Undakan Menjerit",
+      "authors": [
+        "Jonathan Stroud"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2014,
+      "isbn13": "9786020301365",
+      "isbn10": "6020301362",
+      "pages": 419,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Remaja"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14369466-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL38244811M"
+    },
+    {
+      "id": "bk_8f111cdac85944db",
+      "title": "Pulang",
+      "subtitle": "Sebuah Kompilasi Komik",
+      "authors": [
+        "Matto Haq"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2017,
+      "isbn13": "9786024284770",
+      "isbn10": "6024284772",
+      "pages": 176,
+      "language": "id",
+      "categories": [
+        "Komik"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13792757-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL43867804M"
+    },
+    {
+      "id": "bk_89164c658caa93ad",
+      "title": "Si Juki",
+      "subtitle": "Lika-Liku Anak Kos!",
+      "authors": [
+        "Faza Meonk"
+      ],
+      "publisher": "Elex Media Komputindo",
+      "year": 2016,
+      "isbn13": "9786020287140",
+      "isbn10": "6020287149",
+      "pages": 144,
+      "language": "id",
+      "categories": [
+        "Komik"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/13881548-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL44446021M"
+    },
+    {
+      "id": "bk_931c650619c83149",
+      "title": "Toki Si Kelinci Bertopi",
+      "subtitle": null,
+      "authors": [
+        "Tere Liye"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2021,
+      "isbn13": "9786020648774",
+      "isbn10": "602064877X",
+      "pages": 72,
+      "language": "id",
+      "categories": [
+        "Anak",
+        "Novel"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14542373-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL49833534M"
+    },
+    {
+      "id": "bk_0523619ce5b0a2bc",
+      "title": "Kokokan Mencari Arumbawangi",
+      "subtitle": "Sebuah Dongeng",
+      "authors": [
+        "Cyntha Hariadi"
+      ],
+      "publisher": "Gramedia Pustaka Utama",
+      "year": 2020,
+      "isbn13": "9786020640259",
+      "isbn10": "6020640256",
+      "pages": null,
+      "language": "id",
+      "categories": [
+        "Novel",
+        "Anak"
+      ],
+      "reviewed": true,
+      "coverUrl": "https://covers.openlibrary.org/b/id/14613014-M.jpg",
+      "openLibraryUrl": "https://openlibrary.org/books/OL51566789M"
+    }
+  ]
+}

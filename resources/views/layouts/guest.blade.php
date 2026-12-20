@@ -1,30 +1,45 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Library App') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-cyan-50">
-            <div class="mb-6">
-                <a href="/">
-                    <x-application-logo class="w-16 h-16 text-gray-800" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md px-6 py-6 bg-white border border-black rounded-lg shadow-[6px_6px_0px_rgba(0,0,0,1)]">
-                {{ $slot }}
-            </div>
-        </div>
-    </body>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'Masuk Perpustakaan Digital' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{{ route('home') }}" aria-label="Perpustakaan Digital, beranda">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span>Perpustakaan<small>Katalog digital</small></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navigasi akun">
+            <a href="{{ route('login') }}">Masuk</a>
+            <a href="{{ route('register') }}">Daftar</a>
+        </nav>
+    </div>
+</header>
+<main id="main" class="auth-shell">
+    <section>
+        <p class="kicker">Katalog perpustakaan</p>
+        <h1>Temukan buku berikutnya.</h1>
+        <p class="lede">Jelajahi rak kategori, cek ketersediaan eksemplar, lalu catat peminjaman dari satu tempat.</p>
+    </section>
+    <section class="panel auth-card">
+        @include('partials.flash')
+        @yield('content')
+    </section>
+</main>
+<nav class="mobile-nav" aria-label="Navigasi mobile">
+    <a href="{{ route('home') }}">Beranda</a>
+    <a href="{{ route('login') }}">Masuk</a>
+    <a href="{{ route('register') }}">Daftar</a>
+    <a href="{{ route('password.request') }}">Reset</a>
+</nav>
+</body>
 </html>

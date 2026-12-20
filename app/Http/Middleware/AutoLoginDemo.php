@@ -8,17 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Demo showcase: bila DEMO_AUTO_LOGIN=true (hanya di hosting demo),
- * pengunjung langsung masuk sebagai akun demo tanpa form login.
- *
- * - Hanya untuk request GET (POST login/logout tidak disentuh).
- * - Route auth (login, register, reset password, verifikasi email,
- *   konfirmasi password) dikecualikan supaya logout mendarat di
- *   form login dan tidak langsung login lagi.
- * - Bila user demo belum ada di database (mis. seed belum jalan),
- *   middleware diam saja dan alur login normal yang berlaku.
- */
 class AutoLoginDemo
 {
     public function handle(Request $request, Closure $next): Response
@@ -26,7 +15,7 @@ class AutoLoginDemo
         if (
             config('app.demo_auto_login')
             && ! Auth::check()
-            && $request->isMethod('get')
+            && in_array($request->method(), ['GET', 'HEAD'], true)
             && ! $request->routeIs([
                 'login',
                 'logout',
@@ -45,6 +34,10 @@ class AutoLoginDemo
 
             if ($demo) {
                 Auth::login($demo);
+
+                if ($request->hasSession()) {
+                    $request->session()->regenerate();
+                }
             }
         }
 

@@ -9,44 +9,92 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use RuntimeException;
 
 class BorrowController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $borrows = Borrow::with(['book', 'member', 'user'])->latest()->get();
-        return view('borrows.index', compact('borrows'));
+        $search = trim((string) $request->query('search', ''));
+        $status = $request->query('status', 'all');
+
+        if (! in_array($status, ['all', 'active', 'overdue', 'returned'], true)) {
+            $status = 'all';
+        }
+
+        $borrows = Borrow::with(['book.category', 'member'])
+            ->when($search !== '', function ($query) use ($search) {
+                $term = '%'.addcslashes($search, '\\%_').'%';
+                $query->where(function ($query) use ($term) {
+                    $query->whereHas('book', fn ($query) => $query
+                        ->where('title', 'like', $term)
+                        ->orWhere('author', 'like', $term)
+                        ->orWhere('isbn', 'like', $term))
+                        ->orWhereHas('member', fn ($query) => $query
+                            ->where('name', 'like', $term)
+                            ->orWhere('email', 'like', $term));
+                });
+            })
+            ->when($status === 'active', fn ($query) => $query
+                ->whereIn('status', ['borrowed', 'overdue'])
+                ->whereDate('due_date', '>=', today()))
+            ->when($status === 'overdue', fn ($query) => $query
+                ->whereIn('status', ['borrowed', 'overdue'])
+                ->whereDate('due_date', '<', today()))
+            ->when($status === 'returned', fn ($query) => $query->where('status', 'returned'))
+            ->orderByRaw("CASE WHEN status = 'returned' THEN 1 ELSE 0 END")
+            ->orderBy('due_date')
+            ->orderByDesc('borrow_date')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('borrows.index', compact('borrows', 'search', 'status'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $books = Book::where('available', '>', 0)->get();
-        $members = Member::where('status', 'active')->get();
-        return view('borrows.create', compact('books', 'members'));
+        $selectedBookId = old('book_id', $request->query('book_id'));
+        $selectedBookId = is_numeric($selectedBookId) ? (int) $selectedBookId : null;
+
+        $books = Book::with('category')
+            ->where(function ($query) use ($selectedBookId) {
+                $query->where('available', '>', 0);
+
+                if ($selectedBookId !== null) {
+                    $query->orWhere('id', $selectedBookId);
+                }
+            })
+            ->orderBy('title')
+            ->get();
+
+        $members = Member::where('status', 'active')
+            ->orderBy('name')
+            ->get();
+
+        return view('borrows.create', compact('books', 'members', 'selectedBookId'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'book_id' => ['required', 'exists:books,id'],
+            'book_id' => ['required', 'integer', 'exists:books,id'],
             'member_id' => [
                 'required',
+                'integer',
                 Rule::exists('members', 'id')->where('status', 'active'),
             ],
-            'borrow_date' => ['required', 'date'],
+            'borrow_date' => ['required', 'date', 'before_or_equal:today'],
             'due_date' => ['required', 'date', 'after:borrow_date'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $borrowed = DB::transaction(function () use ($validated) {
+        $borrow = DB::transaction(function () use ($validated) {
             $book = Book::whereKey($validated['book_id'])->lockForUpdate()->firstOrFail();
 
             if ($book->available < 1) {
-                return false;
+                return null;
             }
 
-            Borrow::create([
+            $borrow = Borrow::create([
                 'book_id' => $book->id,
                 'member_id' => $validated['member_id'],
                 'user_id' => Auth::id(),
@@ -58,101 +106,22 @@ class BorrowController extends Controller
 
             $book->decrement('available');
 
-            return true;
+            return $borrow;
         });
 
-        if (! $borrowed) {
+        if ($borrow === null) {
             return back()->withInput()->with('error', 'Buku tidak tersedia untuk dipinjam.');
         }
 
-        return redirect()->route('borrows.index')
+        return redirect()->route('borrows.show', $borrow)
             ->with('success', 'Peminjaman berhasil dicatat.');
     }
 
     public function show(Borrow $borrow)
     {
-        $borrow->load(['book', 'member', 'user']);
+        $borrow->load(['book.category', 'member', 'user']);
+
         return view('borrows.show', compact('borrow'));
-    }
-
-    public function edit(Borrow $borrow)
-    {
-        abort(404);
-    }
-
-    public function update(Request $request, Borrow $borrow)
-    {
-        $validated = $request->validate([
-            'book_id' => ['required', 'exists:books,id'],
-            'member_id' => [
-                'required',
-                Rule::exists('members', 'id')->where('status', 'active'),
-            ],
-            'borrow_date' => ['required', 'date'],
-            'due_date' => ['required', 'date', 'after:borrow_date'],
-            'return_date' => ['nullable', 'date', 'after_or_equal:borrow_date'],
-            'status' => ['required', 'in:borrowed,returned,overdue'],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ]);
-
-        try {
-            DB::transaction(function () use ($borrow, $validated) {
-                $lockedBorrow = Borrow::whereKey($borrow->id)->lockForUpdate()->firstOrFail();
-                $oldBookId = $lockedBorrow->book_id;
-                $newBookId = (int) $validated['book_id'];
-                $wasActive = $lockedBorrow->status !== 'returned';
-                $willBeActive = $validated['status'] !== 'returned';
-
-                $bookIds = collect([$oldBookId, $newBookId])->unique()->sort()->values();
-                $books = Book::whereIn('id', $bookIds)->lockForUpdate()->get()->keyBy('id');
-                $oldBook = $books[$oldBookId];
-                $newBook = $books[$newBookId];
-
-                if ($wasActive) {
-                    $oldBook->available = min($oldBook->quantity, $oldBook->available + 1);
-                    $oldBook->save();
-                }
-
-                if ($willBeActive) {
-                    $newBook->refresh();
-
-                    if ($newBook->available < 1) {
-                        throw new RuntimeException('Buku tidak tersedia untuk dipinjam.');
-                    }
-
-                    $newBook->decrement('available');
-                }
-
-                $lockedBorrow->update([
-                    'book_id' => $newBookId,
-                    'member_id' => $validated['member_id'],
-                    'borrow_date' => $validated['borrow_date'],
-                    'due_date' => $validated['due_date'],
-                    'return_date' => $validated['status'] === 'returned'
-                        ? ($validated['return_date'] ?? now())
-                        : null,
-                    'status' => $validated['status'],
-                    'notes' => $validated['notes'] ?? null,
-                ]);
-            });
-        } catch (RuntimeException $exception) {
-            return back()->withInput()->with('error', $exception->getMessage());
-        }
-
-        return redirect()->route('borrows.index')
-            ->with('success', 'Data peminjaman berhasil diupdate.');
-    }
-
-    public function destroy(Borrow $borrow)
-    {
-        if ($borrow->status !== 'returned') {
-            return back()->with('error', 'Peminjaman aktif tidak boleh dihapus. Kembalikan buku terlebih dahulu.');
-        }
-
-        $borrow->delete();
-
-        return redirect()->route('borrows.index')
-            ->with('success', 'Data peminjaman berhasil dihapus.');
     }
 
     public function returnBook(Borrow $borrow)
@@ -167,7 +136,7 @@ class BorrowController extends Controller
             $book = Book::whereKey($lockedBorrow->book_id)->lockForUpdate()->firstOrFail();
 
             $lockedBorrow->update([
-                'return_date' => now(),
+                'return_date' => today(),
                 'status' => 'returned',
             ]);
 
@@ -178,11 +147,10 @@ class BorrowController extends Controller
         });
 
         if (! $returned) {
-            return redirect()->route('borrows.index')
-                ->with('error', 'Buku sudah ditandai sebagai dikembalikan.');
+            return back()->with('error', 'Buku sudah ditandai sebagai dikembalikan.');
         }
 
-        return redirect()->route('borrows.index')
+        return redirect()->route('borrows.show', $borrow)
             ->with('success', 'Buku berhasil dikembalikan.');
     }
 }

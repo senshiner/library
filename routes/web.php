@@ -1,30 +1,46 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
-use App\Http\Controllers\MemberController;
 use App\Http\Controllers\BorrowController;
 use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\ProfileController;
+use App\Models\Book;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    // Demo showcase: pengunjung yang sudah masuk (termasuk via auto-login)
-    // langsung ke dashboard, bukan halaman welcome.
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : view('welcome');
-});
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
 
-// Gunakan LibraryController untuk dashboard
-Route::get('/dashboard', [LibraryController::class, 'dashboard'])
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+    return view('welcome', [
+        'featuredBooks' => Book::with('category')
+            ->orderByDesc('available')
+            ->orderBy('title')
+            ->limit(6)
+            ->get(),
+        'totalBooks' => Book::count(),
+    ]);
+})->middleware('demo.auto-login')->name('home');
 
-Route::middleware('auth')->group(function () {
-    // Routes untuk Perpustakaan
+Route::middleware(['demo.auto-login', 'auth'])->group(function () {
+    Route::get('/dashboard', [LibraryController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/books/lookup-isbn', [BookController::class, 'lookupIsbn'])
+        ->middleware('throttle:30,1')
+        ->name('books.lookup-isbn');
+
     Route::resource('books', BookController::class);
     Route::resource('members', MemberController::class);
-    Route::resource('borrows', BorrowController::class)->except(['edit']);
-    Route::post('/borrows/{borrow}/return', [BorrowController::class, 'returnBook'])->name('borrows.return');
+    Route::resource('borrows', BorrowController::class)
+        ->only(['index', 'create', 'store', 'show']);
+    Route::post('/borrows/{borrow}/return', [BorrowController::class, 'returnBook'])
+        ->name('borrows.return');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';

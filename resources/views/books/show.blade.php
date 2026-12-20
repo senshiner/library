@@ -1,137 +1,62 @@
-<x-app-layout>
+@extends('layouts.app', ['title' => $book->title.' · Katalog'])
 
-    <div class="py-6 sm:py-12 bg-cyan-50 min-h-screen">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto">
-
-                <!-- Title + Buttons -->
-                <div class="mb-6 flex justify-between items-center">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Detail Buku</h2>
-                        <p class="text-gray-600 mt-2">Informasi lengkap tentang buku</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <a href="{{ route('books.edit', $book) }}"
-                           class="bg-yellow-300 hover:bg-yellow-400 border border-black text-gray-900
-                                  shadow-[2px_2px_0px_rgba(0,0,0,1)]
-                                  active:translate-x-[1px] active:translate-y-[1px] active:shadow-none
-                                  transition-all px-4 py-2 rounded-md font-medium">
-                            Edit
-                        </a>
-                        <a href="{{ route('books.index') }}"
-                           class="bg-gray-300 hover:bg-gray-400 border border-black text-gray-900
-                                  shadow-[2px_2px_0px_rgba(0,0,0,1)]
-                                  active:translate-x-[1px] active:translate-y-[1px] active:shadow-none
-                                  transition-all px-4 py-2 rounded-md font-medium">
-                            Kembali
-                        </a>
-                    </div>
-                </div>
-
-
-                @if(session('error'))
-                    <div class="bg-red-200 border border-black shadow-[3px_3px_0px_rgba(0,0,0,1)]
-                                px-4 py-3 rounded mb-4 text-gray-900 font-medium">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
-                <!-- Book Detail Container -->
-                <div class="bg-white border border-black rounded-lg 
-                            shadow-[6px_6px_0px_rgba(0,0,0,1)] overflow-hidden">
-
-                    <div class="md:flex">
-                        <!-- Cover Buku -->
-                        <div class="md:w-1/3 bg-gray-100 border-r border-black flex items-center justify-center p-8">
-                            <img src="{{ $book->cover_url }}" alt="Cover {{ $book->title }}"
-                                 class="w-48 border-2 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-                        </div>
-                        
-                        <!-- Book Details -->
-                        <div class="md:w-2/3 p-6">
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">{{ $book->title }}</h3>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Pengarang</label>
-                                    <p class="text-lg text-gray-900">{{ $book->author }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Kategori</label>
-                                    <p class="text-lg text-gray-900">{{ $book->category->name }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">ISBN</label>
-                                    <p class="text-lg text-gray-900">{{ $book->isbn ?? '-' }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Penerbit</label>
-                                    <p class="text-lg text-gray-900">{{ $book->publisher ?? '-' }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Tahun Terbit</label>
-                                    <p class="text-lg text-gray-900">{{ $book->published_year ?? '-' }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Stok Total</label>
-                                    <p class="text-lg text-gray-900">{{ $book->quantity }}</p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Tersedia</label>
-                                    <p class="text-lg font-semibold {{ $book->available > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                        {{ $book->available }}
-                                    </p>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Status</label>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                                              {{ $book->available > 0 ? 'bg-green-200 text-green-900 border border-green-900' : 'bg-red-200 text-red-900 border border-red-900' }}">
-                                        {{ $book->available > 0 ? 'Tersedia' : 'Habis' }}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <!-- Description -->
-                            @if($book->description)
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium text-gray-600 mb-2">Deskripsi</label>
-                                <p class="text-gray-700 bg-gray-50 border border-gray-300 p-4 rounded-md">{{ $book->description }}</p>
-                            </div>
-                            @endif
-
-                            <!-- Action Buttons -->
-                            <div class="flex justify-between items-center pt-4 border-t border-gray-300">
-                                <div class="text-sm text-gray-600">
-                                    Ditambahkan: {{ $book->created_at->format('d M Y') }}
-                                </div>
-                                <div class="flex gap-2">
-                                    <form action="{{ route('books.destroy', $book) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" 
-                                                onclick="return confirm('Hapus buku {{ $book->title }}?')"
-                                                class="bg-red-300 hover:bg-red-400 border border-black text-gray-900
-                                                       shadow-[2px_2px_0px_rgba(0,0,0,1)]
-                                                       active:translate-x-[1px] active:translate-y-[1px] active:shadow-none
-                                                       transition-all px-4 py-2 rounded-md font-medium">
-                                            Hapus
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+@section('content')
+<p class="kicker"><a href="{{ route('books.index') }}">Katalog</a> / {{ $book->category?->name ?? 'Tanpa kategori' }}</p>
+<section class="detail-grid">
+    <div class="detail-cover">
+        <img src="{{ $book->cover_url }}" alt="Cover buku {{ $book->title }}" onerror="this.onerror=null;this.src='{{ asset('images/cover-placeholder.svg') }}'">
     </div>
+    <div>
+        <span class="status {{ $book->available > 0 ? '' : 'status-danger' }}">
+            {{ $book->available > 0 ? 'Bisa dipinjam' : 'Sedang habis' }}
+        </span>
+        <h1 style="margin-top:1rem">{{ $book->title }}</h1>
+        <p class="detail-author">oleh {{ $book->author }}</p>
 
-</x-app-layout>
+        @if($book->description)
+            <p class="description">{{ $book->description }}</p>
+        @else
+            <p class="description">Sinopsis belum tersedia pada metadata katalog. Detail edisi di bawah tetap dapat dipakai untuk mengenali buku ini.</p>
+        @endif
+
+        <div class="detail-actions">
+            @if($book->available > 0)
+                <a class="btn btn-primary" href="{{ route('borrows.create', ['book_id' => $book->id]) }}">Pinjam buku ini</a>
+            @else
+                <button class="btn" type="button" disabled>Semua eksemplar sedang dipinjam</button>
+            @endif
+            <a class="btn" href="{{ route('books.edit', $book) }}">Edit metadata</a>
+            <form method="POST" action="{{ route('books.destroy', $book) }}" data-confirm="Hapus buku ini dari katalog?">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-danger" type="submit">Hapus</button>
+            </form>
+        </div>
+
+        <dl class="metadata">
+            <div><dt>Kategori</dt><dd>{{ $book->category?->name ?? 'Belum dikategorikan' }}</dd></div>
+            <div><dt>Ketersediaan</dt><dd>{{ $book->available }} dari {{ $book->quantity }} eksemplar</dd></div>
+            <div><dt>Penulis</dt><dd>{{ $book->author }}</dd></div>
+            <div><dt>Penerbit</dt><dd>{{ $book->publisher ?: 'Tidak tercantum' }}</dd></div>
+            <div><dt>Tahun terbit</dt><dd>{{ $book->published_year ?: 'Tidak tercantum' }}</dd></div>
+            <div><dt>ISBN</dt><dd>{{ $book->isbn ?: 'Tidak tercantum' }}</dd></div>
+        </dl>
+
+        <p class="source-note">Halaman ini menampilkan metadata dan status eksemplar fisik. Isi ebook tidak disediakan oleh katalog ini.</p>
+    </div>
+</section>
+
+@if($relatedBooks->isNotEmpty())
+<section class="section" aria-labelledby="related-title">
+    <div class="section-head">
+        <div><p class="kicker">Rak yang sama</p><h2 id="related-title">Buku terkait</h2></div>
+        <a class="text-link" href="{{ route('books.index', ['category' => $book->category_id]) }}">Lihat kategori</a>
+    </div>
+    <div class="book-grid">
+        @foreach($relatedBooks as $relatedBook)
+            @include('partials.book-card', ['book' => $relatedBook])
+        @endforeach
+    </div>
+</section>
+@endif
+@endsection
