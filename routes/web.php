@@ -5,25 +5,15 @@ use App\Http\Controllers\BorrowController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
-use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route('dashboard');
-    }
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
+})->name('home');
 
-    return view('welcome', [
-        'featuredBooks' => Book::with('category')
-            ->orderByDesc('available')
-            ->orderBy('title')
-            ->limit(6)
-            ->get(),
-        'totalBooks' => Book::count(),
-    ]);
-})->middleware('demo.auto-login')->name('home');
-
-Route::middleware(['demo.auto-login', 'auth'])->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [LibraryController::class, 'dashboard'])
         ->name('dashboard');
 
