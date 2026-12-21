@@ -5,7 +5,7 @@
 
 <div class="lookup-box">
     <h3>Isi otomatis dari ISBN</h3>
-    <p class="hint">Data dari Buku Indonesia API.</p>
+    <p class="hint">Isi ISBN, data buku terisi sendiri.</p>
     <div class="lookup-row">
         <div class="field" style="flex:1">
             <label for="isbn">ISBN</label>
@@ -76,9 +76,9 @@
         @error('cover')<span class="error">{{ $message }}</span>@enderror
     </div>
     <div class="field">
-        <label for="external_cover_url">URL cover dari API</label>
-        <input id="external_cover_url" name="external_cover_url" type="url" value="{{ $externalCover }}" placeholder="https://covers.openlibrary.org/...">
-        <span class="hint">Cover Open Library saja.</span>
+        <label for="external_cover_url">Cover buku</label>
+        <input id="external_cover_url" name="external_cover_url" type="url" value="{{ $externalCover }}" placeholder="https://...">
+        <span class="hint">Tautan gambar cover.</span>
         @error('external_cover_url')<span class="error">{{ $message }}</span>@enderror
     </div>
 </div>
