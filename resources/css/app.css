@@ -490,8 +490,8 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
     gap: .45rem;
     margin-top: 2.5rem;
 }
-.pagination a,
-.pagination span {
+.pagination > a,
+.pagination > span {
     min-width: 44px;
     min-height: 44px;
     display: inline-grid;
@@ -583,7 +583,7 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
     .filters .field:first-child { grid-column: auto; }
     .filters .btn { width: 100%; }
     .pagination { flex-wrap: nowrap; gap: .3rem; }
-    .pagination a, .pagination span { min-width: 40px; padding-inline: .45rem; }
+    .pagination > a, .pagination > span { min-width: 40px; padding-inline: .45rem; }
     .pagination-label { display: none; }
     .pagination-arrow { display: block; font-size: 1.35rem; line-height: 1; }
     .detail-grid { grid-template-columns: 1fr; }
