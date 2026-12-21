@@ -24,4 +24,19 @@
         <a class="text-link" href="{{ route('register') }}">Buat akun</a>
     </div>
 </form>
+<div class="demo-box">
+    <p>Akun demo untuk mencoba katalog</p>
+    <dl>
+        <div><dt>Username</dt><dd>demo@example.com</dd></div>
+        <div><dt>Password</dt><dd>password123</dd></div>
+    </dl>
+    <button class="btn btn-sage" type="button" id="fill-demo">Isi otomatis</button>
+</div>
+<script>
+    document.getElementById('fill-demo').addEventListener('click', function () {
+        document.getElementById('email').value = 'demo@example.com';
+        document.getElementById('password').value = 'password123';
+        document.getElementById('password').focus();
+    });
+</script>
 @endsection
