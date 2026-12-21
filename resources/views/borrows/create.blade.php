@@ -3,7 +3,7 @@
 @section('content')
 <p class="kicker">Sirkulasi</p>
 <div class="section-head">
-    <div><h1>Catat pinjaman</h1><p>Pilih eksemplar yang tersedia dan anggota aktif. Stok berkurang setelah catatan tersimpan.</p></div>
+    <div><h1>Catat pinjaman</h1><p>Pilih buku dan anggota.</p></div>
     <a class="btn" href="{{ route('books.index') }}">Cari di katalog</a>
 </div>
 
@@ -34,7 +34,7 @@
             <select id="member_id" name="member_id" required>
                 <option value="">Pilih anggota aktif</option>
                 @foreach($members as $member)
-                    <option value="{{ $member->id }}" @selected((string) old('member_id') === (string) $member->id)>{{ $member->name }} · {{ $member->email }}</option>
+                    <option value="{{ $member->id }}" @selected((string) old('member_id') === (string) $member->id)>{{ $member->name }}</option>
                 @endforeach
             </select>
             @error('member_id')<span class="error">{{ $message }}</span>@enderror

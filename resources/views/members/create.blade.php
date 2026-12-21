@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => 'Tambah Anggota'])
 @section('content')
 <p class="kicker">Admin perpustakaan</p>
-<div class="section-head"><div><h1>Tambah anggota</h1><p>Anggota aktif dapat dipilih saat mencatat peminjaman.</p></div></div>
+<div class="section-head"><div><h1>Tambah anggota</h1><p>Anggota baru.</p></div></div>
 <form class="panel" method="POST" action="{{ route('members.store') }}">
     @csrf
     @include('members._form')

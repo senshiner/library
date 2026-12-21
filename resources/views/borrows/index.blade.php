@@ -3,11 +3,11 @@
 @section('content')
 <p class="kicker">Sirkulasi</p>
 <div class="section-head">
-    <div><h1>Pinjaman</h1><p>Pantau eksemplar yang sedang keluar, jatuh tempo, terlambat, dan sudah kembali.</p></div>
+    <div><h1>Pinjaman</h1><p>Buku yang sedang dipinjam.</p></div>
     <a class="btn btn-primary" href="{{ route('borrows.create') }}">Catat pinjaman</a>
 </div>
 
-<form class="filters filters-compact" method="GET" action="{{ route('borrows.index') }}" role="search">
+<form class="filters filters-compact filters-slim" method="GET" action="{{ route('borrows.index') }}" role="search">
     <div class="field">
         <label for="search">Pencarian</label>
         <input id="search" type="search" name="search" value="{{ $search }}" placeholder="Judul, penulis, ISBN, anggota">
@@ -29,7 +29,7 @@
 @if($borrows->isEmpty())
     <div class="empty-state">
         <h2>Tidak ada pinjaman yang cocok</h2>
-        <p>Ubah pencarian atau status untuk melihat catatan lain.</p>
+        <p>Coba filter lain.</p>
         <a class="btn btn-primary" href="{{ route('borrows.index') }}">Lihat semua pinjaman</a>
     </div>
 @else

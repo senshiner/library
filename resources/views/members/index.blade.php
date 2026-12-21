@@ -3,11 +3,11 @@
 @section('content')
 <p class="kicker">Admin perpustakaan</p>
 <div class="section-head">
-    <div><h1>Anggota</h1><p>Kelola anggota yang dapat meminjam eksemplar dari katalog.</p></div>
+    <div><h1>Anggota</h1><p>Anggota perpustakaan.</p></div>
     <a class="btn btn-primary" href="{{ route('members.create') }}">Tambah anggota</a>
 </div>
 
-<form class="filters filters-compact" method="GET" action="{{ route('members.index') }}" role="search">
+<form class="filters filters-compact filters-slim" method="GET" action="{{ route('members.index') }}" role="search">
     <div class="field">
         <label for="search">Pencarian</label>
         <input id="search" type="search" name="search" value="{{ $search }}" placeholder="Nama, email, atau telepon">

@@ -5,7 +5,7 @@
 
 <div class="lookup-box">
     <h3>Isi otomatis dari ISBN</h3>
-    <p class="hint">Metadata diambil dari Buku Indonesia API. Hasilnya tetap bisa diubah sebelum disimpan.</p>
+    <p class="hint">Data dari Buku Indonesia API.</p>
     <div class="lookup-row">
         <div class="field" style="flex:1">
             <label for="isbn">ISBN</label>
@@ -72,13 +72,13 @@
             <img class="current-cover" src="{{ $book->cover_url }}" alt="Cover saat ini untuk {{ $book->title }}" onerror="this.onerror=null;this.src='{{ asset('images/cover-placeholder.svg') }}'">
         @endif
         <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp">
-        <span class="hint">JPG, PNG, atau WebP, maks 2 MB. Upload menggantikan cover eksternal.</span>
+        <span class="hint">JPG, PNG, WebP. Maks 2 MB.</span>
         @error('cover')<span class="error">{{ $message }}</span>@enderror
     </div>
     <div class="field">
         <label for="external_cover_url">URL cover dari API</label>
         <input id="external_cover_url" name="external_cover_url" type="url" value="{{ $externalCover }}" placeholder="https://covers.openlibrary.org/...">
-        <span class="hint">Hanya cover Open Library yang diterima.</span>
+        <span class="hint">Cover Open Library saja.</span>
         @error('external_cover_url')<span class="error">{{ $message }}</span>@enderror
     </div>
 </div>

@@ -2,7 +2,7 @@
 @section('content')
 <p class="kicker">Verifikasi email</p>
 <h2>Periksa kotak masuk</h2>
-<p class="lede">Tautan verifikasi sudah dikirim ke email akun. Bila belum tiba, kirim ulang dari tombol di bawah.</p>
+<p class="lede">Tautan verifikasi sudah dikirim.</p>
 <form method="POST" action="{{ route('verification.send') }}">
     @csrf
     <button class="btn btn-primary" type="submit">Kirim ulang verifikasi</button>

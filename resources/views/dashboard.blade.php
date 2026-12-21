@@ -6,7 +6,7 @@
         <div>
             <p class="kicker">Katalog digital</p>
             <h1>Mau baca apa hari ini?</h1>
-            <p class="lede">Cari berdasarkan judul, penulis, penerbit, atau ISBN. Status eksemplar terlihat langsung pada setiap cover.</p>
+            <p class="lede">Cari judul, penulis, atau ISBN.</p>
             <form class="search-form" method="GET" action="{{ route('books.index') }}" role="search">
                 <label class="sr-only" for="dashboard-search">Cari buku</label>
                 <input id="dashboard-search" type="search" name="search" placeholder="Cari judul, penulis, atau ISBN" autocomplete="off">
@@ -16,7 +16,7 @@
         <aside class="hero-panel" aria-label="Ringkasan katalog">
             <p class="kicker">Rak hari ini</p>
             <h2>{{ number_format($stats['totalBooks']) }} judul</h2>
-            <p>{{ number_format($stats['availableCopies']) }} eksemplar siap dipinjam dari katalog perpustakaan.</p>
+            <p>{{ number_format($stats['availableCopies']) }} eksemplar tersedia.</p>
             <a class="btn btn-primary" href="{{ route('books.index', ['availability' => 'available']) }}">Lihat yang tersedia</a>
         </aside>
     </div>
@@ -35,14 +35,14 @@
         <div>
             <p class="kicker">Pilihan rak</p>
             <h2 id="featured-title">Buku unggulan</h2>
-            <p>Diurutkan dari riwayat peminjaman dan ketersediaan eksemplar.</p>
+            <p>Paling sering dipinjam.</p>
         </div>
         <a class="text-link" href="{{ route('books.index') }}">Buka katalog</a>
     </div>
     @if($featuredBooks->isEmpty())
         <div class="empty-state">
             <h3>Katalog masih kosong</h3>
-            <p>Tambahkan buku pertama dari ISBN atau isi metadata secara manual.</p>
+            <p>Tambah buku pertama.</p>
             <a class="btn btn-primary" href="{{ route('books.create') }}">Tambah buku</a>
         </div>
     @else
@@ -59,7 +59,7 @@
         <div>
             <p class="kicker">Jelajahi</p>
             <h2 id="shelves-title">Rak kategori</h2>
-            <p>Geser setiap rak, atau buka kategori untuk melihat seluruh isinya.</p>
+            <p>Pilih kategori.</p>
         </div>
     </div>
     @forelse($shelves as $shelf)
@@ -75,7 +75,7 @@
             </div>
         </section>
     @empty
-        <div class="empty-state"><h3>Belum ada rak kategori</h3><p>Kategori akan muncul setelah katalog terisi.</p></div>
+        <div class="empty-state"><h3>Belum ada rak kategori</h3><p>Belum ada kategori.</p></div>
     @endforelse
 </section>
 
@@ -98,12 +98,12 @@
     <div class="section-head">
         <div>
             <p class="kicker">Sirkulasi</p>
-            <h2 id="loans-title">Pinjaman yang perlu diperhatikan</h2>
+            <h2 id="loans-title">Pinjaman aktif</h2>
         </div>
         <a class="text-link" href="{{ route('borrows.index') }}">Semua pinjaman</a>
     </div>
     @if($recentBorrows->isEmpty())
-        <div class="empty-state"><h3>Tidak ada pinjaman aktif</h3><p>Semua eksemplar sedang berada di rak.</p></div>
+        <div class="empty-state"><h3>Tidak ada pinjaman aktif</h3><p>Semua buku di rak.</p></div>
     @else
         <div class="list-stack">
             @foreach($recentBorrows as $borrow)

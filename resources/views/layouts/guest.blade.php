@@ -28,7 +28,7 @@
     <section>
         <p class="kicker">Katalog perpustakaan</p>
         <h1>Temukan buku berikutnya.</h1>
-        <p class="lede">Jelajahi rak kategori, cek ketersediaan eksemplar, lalu catat peminjaman dari satu tempat.</p>
+        <p class="lede">Katalog dan pinjaman buku.</p>
     </section>
     <section class="panel auth-card">
         @include('partials.flash')
