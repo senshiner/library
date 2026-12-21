@@ -666,3 +666,54 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
 .menu-item form, .menu-item .hint { padding-bottom: 1rem; display: grid; gap: .7rem; }
 .menu-item .form-actions { margin-top: 0; justify-content: flex-start; }
 .menu-form button { width: 100%; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; padding: 0; }
+
+/* Skala mobile profesional + rasa hidup */
+body{font-size:15.5px}
+h1{font-size:clamp(1.65rem,7vw,2.6rem);letter-spacing:-.02em}
+.hero{padding:1.25rem;border-radius:16px;box-shadow:4px 4px 0 rgba(43,39,33,.9)}
+.hero h1{font-size:clamp(1.8rem,8vw,2rem)}
+.hero-grid{gap:1rem}
+.hero-panel{padding:.9rem}
+.hero-panel h2{font-size:1.35rem}
+h2{font-size:clamp(1.25rem,5vw,1.6rem)}
+.lede{font-size:.98rem;margin:.6rem 0 0}
+.section{margin-top:2rem}.section-head{margin-bottom:.9rem}
+.header-inner{min-height:60px;transition:min-height .25s ease}
+.site-header{transition:box-shadow .25s ease}
+.site-header.is-scrolled{box-shadow:0 2px 0 rgba(43,39,33,.12)}
+.site-header.is-scrolled .header-inner{min-height:52px}
+.site-header.is-scrolled .brand-mark{width:34px;height:34px}
+.brand{font-size:1rem}.brand-mark{width:38px;height:38px;padding:3px;transition:width .25s ease,height .25s ease}
+.brand-mark svg{width:100%;height:100%;display:block}
+.page-shell{padding:1.25rem 0 6.5rem}
+.btn{min-height:44px;padding:.55rem .95rem}
+input,select,textarea{min-height:46px;padding:.6rem .8rem}
+.search-form{margin-top:1rem;flex-direction:row}
+.search-form input[type="search"]{min-height:46px;padding:.6rem .9rem}
+.search-form .btn{width:auto;white-space:nowrap}
+.panel{padding:1.1rem;box-shadow:3px 3px 0 rgba(43,39,33,.9)}
+.auth-shell{padding:1.5rem 0;gap:1.25rem}
+.auth-card{padding:1.1rem}
+.avatar{width:56px;height:56px;font-size:1.35rem}
+.profile-head h1{font-size:1.55rem}
+.menu-item summary,.menu-form button{min-height:50px}
+.footer{padding:1rem 0 6rem;font-size:.85rem;text-align:center}
+.footer-inner{justify-content:center}
+main{animation:page-in .32s ease both}
+@keyframes page-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.btn,.chip,.mobile-nav a,.menu-item summary,.book-cover{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn:active,.chip:active{transform:translate(1px,1px);box-shadow:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(43,39,33,.22);transform:scale(0);animation:ripple .55s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.mobile-nav a{transition:color .25s ease}
+.mobile-nav .nav-indicator{position:absolute;top:.45rem;bottom:.45rem;border-radius:999px;background:var(--mustard);transition:left .32s cubic-bezier(.2,.8,.25,1),width .32s cubic-bezier(.2,.8,.25,1);z-index:0}
+.mobile-nav a{z-index:1}
+.mobile-nav a[aria-current="page"]{background:transparent}
+.book-cover{background:linear-gradient(100deg,var(--rose-soft) 40%,#fff3e2 50%,var(--rose-soft) 60%);background-size:200% 100%;animation:skeleton 1.4s ease infinite}
+@keyframes skeleton{to{background-position:-200% 0}}
+.book-cover img,.list-cover,.detail-cover img{opacity:0;transition:opacity .4s ease}
+img.is-loaded{opacity:1}
+.menu-item form{animation:page-in .28s ease both}
+.flash{position:fixed;left:50%;bottom:5.6rem;transform:translateX(-50%);z-index:80;width:max-content;max-width:calc(100% - 2rem);margin:0;padding:.7rem 1rem;border-radius:999px;animation:toast-in .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media (prefers-reduced-motion:reduce){main,.flash,.book-cover{animation:none}img{opacity:1}}
