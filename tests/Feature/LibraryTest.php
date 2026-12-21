@@ -40,6 +40,20 @@ test('profile routes are registered', function () {
     $this->actingAs($user)->get(route('profile.edit'))->assertOk();
 });
 
+test('assets use https behind a trusted proxy', function () {
+    [$user] = libraryFixtures();
+
+    $this->actingAs($user)
+        ->withHeaders([
+            'X-Forwarded-Host' => 'library.example.com',
+            'X-Forwarded-Proto' => 'https',
+        ])
+        ->get('/dashboard')
+        ->assertOk()
+        ->assertSee('https://library.example.com/build/assets/', false)
+        ->assertDontSee('http://library.example.com/build/assets/', false);
+});
+
 test('catalog search filters by isbn category and availability', function () {
     [$user, $category, $book] = libraryFixtures();
     Book::create([
