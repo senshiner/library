@@ -468,9 +468,11 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
 .list-cover { width: 64px; aspect-ratio: 2 / 3; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 7px; }
 .list-card h3 a { text-decoration: none; }
 .list-card p { margin: .2rem 0 0; color: var(--muted); }
-.list-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.list-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; }
 .status {
     display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
     padding: .2rem .55rem;
     border: 1px solid var(--ink);
     border-radius: 999px;
@@ -592,6 +594,7 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
     .list-card.no-cover { grid-template-columns: minmax(0, 1fr); }
     .list-cover { width: 56px; }
     .list-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    .list-card > .status { grid-column: 1 / -1; justify-self: start; }
     .stats-strip { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(odd) { border-left: 0; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
