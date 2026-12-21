@@ -26,6 +26,8 @@
     }
   ],
   "env": {
+    "APP_LOCALE": "id",
+    "APP_TIMEZONE": "Asia/Jakarta",
     "DB_CONNECTION": "sqlite",
     "DEMO_AUTO_LOGIN": "true",
     "SESSION_DRIVER": "cookie",

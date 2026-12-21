@@ -1,9 +1,9 @@
 @if($paginator->hasPages())
     <nav class="pagination" aria-label="Halaman hasil">
         @if($paginator->onFirstPage())
-            <span class="is-disabled" aria-disabled="true">Sebelumnya</span>
+            <span class="pagination-step is-disabled" aria-disabled="true"><span class="pagination-label">Sebelumnya</span><span class="pagination-arrow" aria-hidden="true">‹</span></span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" rel="prev">Sebelumnya</a>
+            <a class="pagination-step" href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya"><span class="pagination-label">Sebelumnya</span><span class="pagination-arrow" aria-hidden="true">‹</span></a>
         @endif
 
         @foreach($paginator->getUrlRange(max(1, $paginator->currentPage() - 2), min($paginator->lastPage(), $paginator->currentPage() + 2)) as $page => $url)
@@ -15,9 +15,9 @@
         @endforeach
 
         @if($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" rel="next">Berikutnya</a>
+            <a class="pagination-step" href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya"><span class="pagination-label">Berikutnya</span><span class="pagination-arrow" aria-hidden="true">›</span></a>
         @else
-            <span class="is-disabled" aria-disabled="true">Berikutnya</span>
+            <span class="pagination-step is-disabled" aria-disabled="true"><span class="pagination-label">Berikutnya</span><span class="pagination-arrow" aria-hidden="true">›</span></span>
         @endif
     </nav>
 @endif
