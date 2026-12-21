@@ -472,14 +472,17 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
 .status {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     white-space: nowrap;
-    padding: .2rem .55rem;
+    line-height: 1;
+    padding: .45rem .75rem;
     border: 1px solid var(--ink);
     border-radius: 999px;
     background: var(--sage-soft);
     font-size: .76rem;
     font-weight: 800;
 }
+.list-actions .status, .list-actions .btn { min-height: 48px; }
 .status-warning { background: #f6e3ae; }
 .status-danger { background: var(--rose-soft); color: var(--danger); }
 .status-muted { background: var(--paper); color: var(--muted); }
