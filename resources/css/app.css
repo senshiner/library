@@ -347,7 +347,9 @@ h3 { margin: 0; font-size: 1.05rem; }
     background: var(--surface);
     box-shadow: var(--shadow-small);
 }
-.field { display: grid; gap: .35rem; }
+.filters-compact { grid-template-columns: minmax(220px, 1fr) minmax(170px, .4fr) auto; }
+.filters > * { min-width: 0; }
+.field { display: grid; gap: .35rem; min-width: 0; }
 .field label { font-size: .86rem; font-weight: 750; }
 .field .hint { color: var(--muted); font-size: .84rem; }
 .field .error { color: var(--danger); font-size: .86rem; font-weight: 650; }
@@ -503,6 +505,7 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
 }
 .pagination [aria-current="page"] { background: var(--mustard); }
 .pagination .is-disabled { opacity: .45; }
+.pagination-arrow { display: none; }
 
 .auth-shell {
     width: min(1080px, calc(100% - 2rem));
@@ -578,6 +581,11 @@ input[type="file"] { padding: .55rem; background: var(--paper); }
     .section-head { align-items: start; flex-direction: column; }
     .filters, .form-grid, .metadata { grid-template-columns: 1fr; }
     .filters .field:first-child { grid-column: auto; }
+    .filters .btn { width: 100%; }
+    .pagination { flex-wrap: nowrap; gap: .3rem; }
+    .pagination a, .pagination span { min-width: 40px; padding-inline: .45rem; }
+    .pagination-label { display: none; }
+    .pagination-arrow { display: block; font-size: 1.35rem; line-height: 1; }
     .detail-grid { grid-template-columns: 1fr; }
     .detail-cover { width: min(260px, 78vw); }
     .list-card, .list-card.no-cover { grid-template-columns: 56px minmax(0, 1fr); }

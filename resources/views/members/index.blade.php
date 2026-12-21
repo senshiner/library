@@ -7,7 +7,7 @@
     <a class="btn btn-primary" href="{{ route('members.create') }}">Tambah anggota</a>
 </div>
 
-<form class="filters" method="GET" action="{{ route('members.index') }}" role="search" style="grid-template-columns:minmax(220px,1fr) minmax(160px,.4fr) auto">
+<form class="filters filters-compact" method="GET" action="{{ route('members.index') }}" role="search">
     <div class="field">
         <label for="search">Pencarian</label>
         <input id="search" type="search" name="search" value="{{ $search }}" placeholder="Nama, email, atau telepon">

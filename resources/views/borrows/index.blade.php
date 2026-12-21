@@ -7,7 +7,7 @@
     <a class="btn btn-primary" href="{{ route('borrows.create') }}">Catat pinjaman</a>
 </div>
 
-<form class="filters" method="GET" action="{{ route('borrows.index') }}" role="search" style="grid-template-columns:minmax(220px,1fr) minmax(170px,.4fr) auto">
+<form class="filters filters-compact" method="GET" action="{{ route('borrows.index') }}" role="search">
     <div class="field">
         <label for="search">Pencarian</label>
         <input id="search" type="search" name="search" value="{{ $search }}" placeholder="Judul, penulis, ISBN, anggota">
