@@ -80,3 +80,13 @@ if (lookupButton) {
         }
     });
 }
+
+const filterToggle = document.querySelector('[data-filter-toggle]');
+const filterPanel = document.querySelector('#filter-panel');
+if (filterToggle && filterPanel) {
+    filterToggle.addEventListener('click', () => {
+        const open = filterPanel.hidden;
+        filterPanel.hidden = !open;
+        filterToggle.setAttribute('aria-expanded', String(open));
+    });
+}
