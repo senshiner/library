@@ -29,7 +29,7 @@
 <section class="section">
     <div class="section-head"><div><p class="kicker">Riwayat</p><h2>Peminjaman anggota</h2></div></div>
     @if($member->borrows->isEmpty())
-        <div class="empty-state"><h3>Belum ada riwayat</h3><p>Anggota ini belum pernah tercatat meminjam buku.</p></div>
+        <div class="empty-state"><h3>Belum ada riwayat</h3><p>Belum pernah meminjam.</p></div>
     @else
         <div class="list-stack">
             @foreach($member->borrows as $borrow)

@@ -16,7 +16,7 @@
         @if($book->description)
             <p class="description">{{ $book->description }}</p>
         @else
-            <p class="description">Sinopsis belum tersedia pada metadata katalog. Detail edisi di bawah tetap dapat dipakai untuk mengenali buku ini.</p>
+            <p class="description">Sinopsis belum ada.</p>
         @endif
 
         <div class="detail-actions">
@@ -42,7 +42,7 @@
             <div><dt>ISBN</dt><dd>{{ $book->isbn ?: 'Tidak tercantum' }}</dd></div>
         </dl>
 
-        <p class="source-note">Halaman ini menampilkan metadata dan status eksemplar fisik. Isi ebook tidak disediakan oleh katalog ini.</p>
+        <p class="source-note">Katalog saja, tanpa isi ebook.</p>
     </div>
 </section>
 

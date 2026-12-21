@@ -40,7 +40,7 @@
 <footer class="footer">
     <div class="footer-inner">
         <span>Perpustakaan Digital</span>
-        <span>Metadata katalog demo bersumber dari Buku Indonesia API dan data lokal.</span>
+        <span>Katalog demo.</span>
     </div>
 </footer>
 

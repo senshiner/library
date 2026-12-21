@@ -25,7 +25,7 @@
     </div>
 </form>
 <div class="demo-box">
-    <p>Akun demo untuk mencoba katalog</p>
+    <p>Akun demo</p>
     <dl>
         <div><dt>Username</dt><dd>demo@example.com</dd></div>
         <div><dt>Password</dt><dd>password123</dd></div>

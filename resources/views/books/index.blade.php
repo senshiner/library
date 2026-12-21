@@ -5,13 +5,13 @@
     <p class="kicker">Katalog</p>
     <div class="section-head">
         <div>
-            <h1>Jelajahi rak buku</h1>
-            <p>Cari judul, penulis, penerbit, atau ISBN. Filter kategori dan ketersediaan tanpa kehilangan hasil pencarian.</p>
+            <h1>Katalog</h1>
+            <p>Cari dan filter buku.</p>
         </div>
         <a class="btn btn-primary" href="{{ route('books.create') }}">Tambah buku</a>
     </div>
 
-    <form class="filters" method="GET" action="{{ route('books.index') }}" role="search">
+    <form class="filters filters-slim" method="GET" action="{{ route('books.index') }}" role="search">
         <div class="field">
             <label for="search">Pencarian</label>
             <input id="search" type="search" name="search" value="{{ $search }}" placeholder="Judul, penulis, penerbit, ISBN">
@@ -56,8 +56,8 @@
     @if($books->isEmpty())
         <div class="empty-state">
             <h2>Tidak ada buku yang cocok</h2>
-            <p>Coba kata kunci lain, longgarkan filter kategori, atau tampilkan buku yang sedang habis.</p>
-            <a class="btn btn-primary" href="{{ route('books.index') }}">Lihat seluruh katalog</a>
+            <p>Coba kata kunci lain.</p>
+            <a class="btn btn-primary" href="{{ route('books.index') }}">Lihat semua</a>
         </div>
     @else
         <div class="book-grid">
